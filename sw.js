@@ -1,4 +1,4 @@
-const CACHE = 'animal-bio-review-v1';
+const CACHE = 'animal-bio-review-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,10 @@ const ASSETS = [
   './manifest.webmanifest',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './ipad/index.html',
+  './ipad/ipad.css',
+  './ipad/manifest.webmanifest'
 ];
 
 self.addEventListener('install', event => {
