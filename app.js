@@ -174,13 +174,15 @@
     const firstCardTitle = day === 15 ? '回收到期与薄弱题' : '回魂：先看一眼之前的内容';
     const firstCardBody = day === 15 ? (due.length ? `当前有 ${due.length} 题到期或需要回收。` : '当前没有到期题，直接进入综合快练。') : (due.length ? `当前有 ${due.length} 题到期；想不起来仍然可以用提示。` : '今天还没有到期旧题，先安心完成主复习。');
     const planDayNote = day !== actual ? `<div class="notice soft">${icons.spark}<div>你正在查看计划第 ${day} 天，系统日期对应第 ${actual} 天。可随时从“15天”地图切回。</div></div>` : '';
-    main.innerHTML = `<section class="hello"><p class="eyebrow">${plan.phase} · DAY ${String(day).padStart(2,'0')}</p><h1>${greeting()}，先回忆。</h1><p>今天不用一次答完整。先尝试提取，再按需打开线索；每组只专注一小块。</p></section>
+    main.innerHTML = `<div class="home-layout"><div class="home-primary">
       ${planDayNote}
+      <section class="hello"><p class="eyebrow">${plan.phase} · DAY ${String(day).padStart(2,'0')}</p><h1>${greeting()}，先回忆。</h1><p>今天不用一次答完整。先尝试提取，再按需打开线索；每组只专注一小块。</p></section>
       <section class="hero-card">
         <div class="hero-top"><div><span class="phase-tag">${completed ? '今日已完成' : '今日主线'}</span><h2>${plan.title}</h2><p class="focus">${plan.focus}</p></div>${ring(pct)}</div>
         <div class="hero-meta"><div class="meta-pill"><b>${remainingUnits.length}</b><span>待回忆</span></div><div class="meta-pill"><b>${remainingQuiz.length}</b><span>待辨析</span></div><div class="meta-pill"><b>${due.length}</b><span>到期旧题</span></div></div>
         <button class="hero-cta" data-action="start-day">${ctaText} ${icons.arrow}</button>
       </section>
+      </div><div class="home-secondary">
       <div class="section-head"><h2>今天的 60 分钟</h2><span>不必赶时间</span></div>
       <div class="stack">
         <article class="task-card"><div class="task-index blue">01</div><div class="task-copy"><h3>${firstCardTitle}</h3><p>${firstCardBody}</p><span class="task-state">${due.length ? '有好几道可以先试' : '轻松启动'}</span></div></article>
@@ -189,7 +191,8 @@
         <article class="task-card"><div class="task-index blue">04</div><div class="task-copy"><h3>收尾：只记住今天最难的</h3><p>结束后看看哪些标成了“提示后想起”或“没想起”，它们会进入回顾。</p><span class="task-state">约 5 分钟</span></div></article>
       </div>
       <div class="section-head"><h2>复习口径</h2></div>
-      <div class="notice">${icons.shield}<div>“课件已核”条目已按教师幻灯片校正或补全；“沿用资料”条目来自原复习提纲，本次未发现与课件冲突。课件自身不规范的学名会在解析里特别说明。</div></div>`;
+      <div class="notice">${icons.shield}<div>“课件已核”条目已按教师幻灯片校正或补全；“沿用资料”条目来自原复习提纲，本次未发现与课件冲突。课件自身不规范的学名会在解析里特别说明。</div></div>
+      </div></div>`;
   }
   function greeting() {
     const h = new Date().getHours();
@@ -202,7 +205,7 @@
   function renderPlan() {
     const actual = calendarDay();
     const phases = ['唤醒与基础','多样性与演化','结构与调节','整合与收口'];
-    let html = `<section class="plan-header"><p class="eyebrow">15-DAY ROADMAP</p><h1>十五天，不是十五场考试</h1><p>先回忆与重建，再做辨析。可以点开任一计划日查看或重练。</p></section>`;
+    let html = `<section class="plan-header"><p class="eyebrow">15-DAY ROADMAP</p><h1>十五天，不是十五场考试</h1><p>先回忆与重建，再做辨析。可以点开任一计划日查看或重练。</p></section><div class="plan-grid">`;
     phases.forEach((phase, idx) => {
       const days = DATA.plan.filter(p => p.phase === phase);
       const dot = idx === 1 ? 'amber' : idx === 2 ? 'blue' : '';
@@ -218,7 +221,7 @@
       });
       html += '</section>';
     });
-    html += `<div class="notice soft">${icons.bulb}<div>第 15 天不安排新知识。到期题会优先出现；即使到期题为空，也会提供整套混合快练。</div></div>`;
+    html += `</div><div class="notice soft">${icons.bulb}<div>第 15 天不安排新知识。到期题会优先出现；即使到期题为空，也会提供整套混合快练。</div></div>`;
     main.innerHTML = html;
   }
   function renderReviewPage() {
@@ -237,7 +240,7 @@
       <div class="review-summary"><div class="summary-box teal"><b>${s.stable}</b><span>能自己讲出</span></div><div class="summary-box amber"><b>${s.weak}</b><span>仍需提示</span></div><div class="summary-box"><b>${s.seen}/${s.total}</b><span>已回忆</span></div></div>
       <div class="inline-actions"><button class="btn primary grow" data-action="start-review" ${due.length || weak.length ? '' : 'disabled'}>回顾到期与薄弱题${due.length || weak.length ? ' · ' + Math.max(due.length, Math.min(6, weak.length || due.length)) : ''}</button></div>
       <div class="section-head"><h2>${due.length ? '今天优先回收' : '当前薄弱项'}</h2><span>${due.length ? due.length + ' 题到期' : ''}</span></div>
-      ${listHtml}
+      <div class="review-list">${listHtml}</div>
       <div class="section-head"><h2>进度管理</h2></div>
       <button class="btn block" data-action="reset">重新开始 15 天计划</button>
       <p class="source-line" style="text-align:center">所有记录仅保存在此设备浏览器。</p>`;
@@ -403,7 +406,8 @@
   });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    const swPath = document.body.classList.contains('ipad') ? '../sw.js' : './sw.js';
+    window.addEventListener('load', () => navigator.serviceWorker.register(swPath).catch(() => {}));
   }
   startApp();
 })();
