@@ -1,0 +1,246 @@
+/* iPad Air 11: 820 × 1180 portrait and 1180 × 820 landscape in CSS pixels. */
+@media (min-width: 700px) {
+  html { background: #dfe5dd; }
+  body.ipad {
+    padding: 0;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255,255,255,.72), transparent 30%),
+      #dfe5dd;
+    font-size: 17px;
+  }
+  body.ipad .toast { bottom: 38px; font-size: 14px; padding: 12px 18px; }
+
+  .ipad .app-shell {
+    --rail: 208px;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background:
+      radial-gradient(circle at 92% 2%, rgba(246,207,139,.16), transparent 24%),
+      var(--paper);
+  }
+  .ipad .app-header {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    min-height: 78px;
+    padding: calc(var(--safe-top) + 13px) 32px 14px 28px;
+    align-items: center;
+    background: linear-gradient(110deg, #124f4b 0%, #176b62 72%, #1b776c 100%);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(18,79,75,.15);
+    z-index: 2;
+  }
+  .ipad .brand { gap: 13px; }
+  .ipad .brand-mark {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: #fff8e9; color: var(--teal-dark);
+    font-size: 18px; box-shadow: 0 7px 16px rgba(8,48,44,.18);
+  }
+  .ipad .brand-copy strong { font-size: 19px; letter-spacing: .02em; }
+  .ipad .brand-copy span { color: rgba(255,255,255,.65); font-size: 10px; letter-spacing: .15em; margin-top: 2px; }
+  .ipad .day-chip {
+    padding: 8px 15px; border-color: rgba(255,255,255,.18);
+    background: rgba(255,255,255,.1); color: rgba(255,255,255,.9); font-size: 14px;
+  }
+
+  .ipad .tabbar {
+    position: static;
+    grid-column: 1;
+    grid-row: 2;
+    width: auto;
+    height: auto;
+    padding: 28px 15px calc(var(--safe-bottom) + 28px);
+    background: rgba(251,249,241,.94);
+    border: 0;
+    border-right: 1px solid #ddd8ca;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    z-index: 1;
+  }
+  .ipad .tabbar::before {
+    content: "复习导航";
+    padding: 0 15px 12px;
+    color: #87908d;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .14em;
+  }
+  .ipad .tab-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 0 17px;
+    border-radius: 18px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 13px;
+    color: #65736f;
+    font-size: 15px;
+    font-weight: 680;
+  }
+  .ipad .tab-btn svg { width: 24px; height: 24px; flex: 0 0 24px; }
+  .ipad .tab-btn.active { color: var(--teal-dark); background: var(--teal-soft); }
+
+  .ipad .main-view {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    padding: 30px 34px 48px;
+    scroll-behavior: auto;
+  }
+  .ipad .main-view > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .ipad .home-layout { max-width: 760px; margin: 0 auto; }
+  .ipad .hello { padding: 7px 3px 19px; }
+  .ipad .eyebrow { font-size: 13px; }
+  .ipad .hello h1 { font-size: 35px; margin-bottom: 9px; }
+  .ipad .hello p { font-size: 16px; line-height: 1.7; }
+  .ipad .hero-card { padding: 27px; border-radius: 31px; box-shadow: 0 18px 42px rgba(15,81,75,.22); }
+  .ipad .hero-top { gap: 18px; }
+  .ipad .phase-tag { font-size: 12px; padding: 5px 12px; }
+  .ipad .hero-card h2 { font-size: 28px; margin-top: 13px; }
+  .ipad .hero-card .focus { font-size: 15px; max-width: 430px; }
+  .ipad .ring-wrap, .ipad .ring-wrap svg { width: 78px; height: 78px; }
+  .ipad .ring-wrap { flex-basis: 78px; width: 78px; }
+  .ipad .ring-text { font-size: 16px; }
+  .ipad .hero-meta { gap: 11px; margin-top: 21px; }
+  .ipad .meta-pill { padding: 12px 14px; border-radius: 17px; }
+  .ipad .meta-pill b { font-size: 21px; }
+  .ipad .meta-pill span { font-size: 11px; margin-top: 4px; }
+  .ipad .hero-cta { min-height: 58px; border-radius: 18px; font-size: 17px; margin-top: 19px; }
+  .ipad .section-head { margin: 25px 3px 12px; }
+  .ipad .section-head h2 { font-size: 19px; }
+  .ipad .section-head span { font-size: 13px; }
+  .ipad .stack { gap: 12px; }
+  .ipad .task-card { padding: 18px 19px; border-radius: 23px; gap: 15px; }
+  .ipad .task-index { width: 40px; height: 40px; flex-basis: 40px; border-radius: 14px; font-size: 14px; }
+  .ipad .task-copy h3 { font-size: 16px; }
+  .ipad .task-copy p { font-size: 14px; line-height: 1.65; }
+  .ipad .task-state { font-size: 11px; margin-top: 9px; padding: 4px 10px; }
+  .ipad .notice { padding: 15px 17px; border-radius: 20px; font-size: 13px; line-height: 1.68; }
+
+  .ipad .plan-header { padding: 10px 3px 21px; }
+  .ipad .plan-header h1 { font-size: 36px; margin-bottom: 10px; }
+  .ipad .plan-header p { font-size: 16px; line-height: 1.7; }
+  .ipad .plan-grid { max-width: 760px; margin: 0 auto; }
+  .ipad .phase-title { font-size: 13px; margin-bottom: 11px; margin-top: 0; }
+  .ipad .phase-row { margin-bottom: 21px; }
+  .ipad .day-card { padding: 17px 18px; margin-bottom: 11px; border-radius: 23px; gap: 15px; }
+  .ipad .day-num { width: 48px; height: 48px; flex-basis: 48px; border-radius: 17px; }
+  .ipad .day-num b { font-size: 18px; }
+  .ipad .day-info h3 { font-size: 16px; }
+  .ipad .day-info p { font-size: 13px; margin-top: 4px; }
+  .ipad .day-tail { font-size: 12px; line-height: 1.55; }
+
+  .ipad .review-summary { gap: 12px; margin: 10px 0 22px; }
+  .ipad .summary-box { padding: 18px 12px; border-radius: 23px; }
+  .ipad .summary-box b { font-size: 29px; }
+  .ipad .summary-box span { font-size: 12px; margin-top: 5px; }
+  .ipad .btn { min-height: 52px; border-radius: 17px; font-size: 15px; padding-left: 20px; padding-right: 20px; }
+  .ipad .review-list { display: grid; gap: 11px; }
+  .ipad .review-card { padding: 19px 20px; border-radius: 23px; margin: 0; }
+  .ipad .review-card h3 { font-size: 17px; }
+  .ipad .review-card p { font-size: 13px; }
+  .ipad .badge { font-size: 11px; padding: 5px 10px; }
+  .ipad .empty { padding: 38px 22px; font-size: 15px; }
+
+  /* Wider, quieter practice area for long reading and oral recall. */
+  .ipad .focus-shell {
+    top: 34px;
+    bottom: 34px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(900px, calc(100vw - 88px));
+    max-width: none;
+    margin: 0;
+    border-radius: 38px;
+    border: 1px solid rgba(202,197,185,.7);
+    box-shadow: 0 32px 90px rgba(25,48,43,.25);
+  }
+  .ipad .focus-top { padding: calc(var(--safe-top) + 18px) 28px 16px; gap: 17px; }
+  .ipad .icon-btn { width: 48px; height: 48px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .ipad .focus-progress .row { font-size: 13px; margin-bottom: 8px; }
+  .ipad .bar { height: 7px; }
+  .ipad .focus-scroll { padding: 22px 42px calc(var(--safe-bottom) + 42px); }
+  .ipad .recall-card, .ipad .quiz-card { padding: 34px 36px; border-radius: 32px; box-shadow: 0 16px 42px rgba(35,54,50,.1); }
+  .ipad .card-kicker { margin-bottom: 18px; gap: 8px; }
+  .ipad .recall-title { font-size: 35px; margin-bottom: 12px; }
+  .ipad .recall-prompt { font-size: 19px; line-height: 1.76; }
+  .ipad .gentle-note { margin-top: 22px; padding: 16px 18px; border-radius: 19px; font-size: 15px; }
+  .ipad .gentle-note svg { width: 20px; height: 20px; flex-basis: 20px; }
+  .ipad .hints { gap: 13px; margin-top: 20px; }
+  .ipad .hint-box { padding: 17px 19px; border-radius: 20px; }
+  .ipad .hint-label { font-size: 11px; margin-bottom: 6px; }
+  .ipad .hint-box p { font-size: 16px; line-height: 1.72; }
+  .ipad .answer-box { margin-top: 16px; }
+  .ipad .answer-heading { font-size: 12px; margin-bottom: 12px; }
+  .ipad .points { gap: 11px; }
+  .ipad .points li { font-size: 16px; line-height: 1.72; padding: 15px 18px 15px 44px; border-radius: 19px; }
+  .ipad .points li::before { left: 18px; top: 22px; width: 11px; height: 11px; }
+  .ipad .pitfall { padding: 15px 18px; border-radius: 19px; font-size: 14px; line-height: 1.68; }
+  .ipad .source-line { font-size: 12px; line-height: 1.6; }
+  .ipad .session-actions { gap: 12px; margin-top: 22px; }
+  .ipad .hint-buttons { gap: 11px; }
+  .ipad .rate-title { font-size: 14px; margin: 23px 2px 12px; }
+  .ipad .rate-grid { gap: 12px; }
+  .ipad .rate-btn { min-height: 82px; border-radius: 20px; padding: 12px 8px; }
+  .ipad .rate-btn b { font-size: 16px; margin-bottom: 4px; }
+  .ipad .rate-btn span { font-size: 11px; }
+  .ipad .quiz-question { font-size: 25px; line-height: 1.55; margin-bottom: 21px; }
+  .ipad .options { gap: 12px; }
+  .ipad .option-btn { min-height: 64px; border-radius: 19px; padding: 15px 18px; font-size: 17px; gap: 13px; }
+  .ipad .option-letter { width: 30px; height: 30px; flex-basis: 30px; border-radius: 10px; font-size: 13px; }
+  .ipad .quiz-feedback { margin-top: 17px; padding: 16px 18px; border-radius: 20px; font-size: 15px; line-height: 1.7; }
+  .ipad .complete-card { padding: 50px 40px 38px; }
+  .ipad .complete-mark { width: 92px; height: 92px; border-radius: 30px; margin-bottom: 23px; }
+  .ipad .complete-mark svg { width: 46px; height: 46px; }
+  .ipad .complete-card h2 { font-size: 34px; }
+  .ipad .complete-card p { font-size: 15px; max-width: 430px; margin-bottom: 23px; }
+  .ipad .complete-stats { gap: 12px; margin-bottom: 23px; }
+  .ipad .complete-stats div { padding: 16px 8px; border-radius: 20px; }
+  .ipad .complete-stats b { font-size: 28px; }
+  .ipad .complete-stats span { font-size: 11px; }
+}
+
+/* iPad Air 11 landscape: 1180 × 820 CSS pixels. */
+@media (min-width: 1000px) {
+  .ipad .app-shell { --rail: 224px; }
+  .ipad .app-header { padding-left: 34px; padding-right: 42px; }
+  .ipad .tabbar { padding-left: 18px; padding-right: 18px; padding-top: 34px; }
+  .ipad .tabbar::before { padding-left: 17px; }
+  .ipad .main-view { padding: 32px 46px 52px; }
+  .ipad .main-view > * { max-width: 900px; }
+  .ipad .home-layout {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .ipad .home-primary { min-width: 0; }
+  .ipad .home-secondary { min-width: 0; }
+  .ipad .home-primary .hello h1 { font-size: 36px; }
+  .ipad .home-primary .hero-card h2 { font-size: 27px; }
+  .ipad .home-secondary .section-head:first-child { margin-top: 8px; }
+  .ipad .home-primary .notice.soft { margin-bottom: 14px; }
+  .ipad .task-card { padding: 16px 17px; }
+  .ipad .review-summary { max-width: 760px; }
+  .ipad .review-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; }
+  .ipad .plan-grid {
+    max-width: 900px;
+    columns: 2;
+    column-gap: 24px;
+  }
+  .ipad .phase-row { break-inside: avoid; width: 100%; }
+  .ipad .plan-header { max-width: 900px; }
+  .ipad .focus-shell { top: 28px; bottom: 28px; }
+}
