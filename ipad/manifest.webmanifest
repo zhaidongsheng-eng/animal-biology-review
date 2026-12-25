@@ -1,0 +1,25 @@
+{
+  "name": "动物生物学 15 天复习 iPad版",
+  "short_name": "动生复习",
+  "description": "适合 iPad Air 11 英寸的动物生物学离线复习页",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e8",
+  "theme_color": "#0f514b",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
