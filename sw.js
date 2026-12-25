@@ -1,4 +1,4 @@
-const CACHE = 'animal-bio-review-v2';
+const CACHE = 'animal-bio-review-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -33,6 +33,12 @@ self.addEventListener('fetch', event => {
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
       return response;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => {
+      if (event.request.mode === 'navigate') {
+        const path = new URL(event.request.url).pathname;
+        return caches.match(path.includes('/ipad/') ? './ipad/index.html' : './index.html');
+      }
+      return new Response('', { status: 503, statusText: 'Offline' });
+    }))
   );
 });
